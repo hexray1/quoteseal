@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sign up — QuoteSeal</title><link rel="stylesheet" href="styles.css"></head>
+<body data-page="signup">
+<div class="blob b1"></div><div class="blob b2"></div>
+<header><nav class="nav"><a class="logo" href="index.html"><span class="seal">⬢</span>QuoteSeal</a>
+<div class="navlinks"><a href="pricing.html">Pricing</a><a href="login.html">Login</a><a class="btn small blue" href="signup.html">Sign up free</a></div></nav></header>
+<main class="authwrap"><div class="authcard">
+<h2 style="font-size:30px">Create your account</h2>
+<p class="muted">Check your first quote in two minutes.</p>
+<form id="signupForm">
+<label for="name">Name</label><input id="name" type="text" placeholder="Your name" autocomplete="name" required>
+<label for="email">Email</label><input id="email" type="email" placeholder="you@example.com" autocomplete="email" required>
+<label for="password">Password</label><input id="password" type="password" placeholder="6+ characters" autocomplete="new-password" required>
+<p class="err" id="err"></p>
+<button class="btn blue" type="submit">Sign up &amp; open dashboard →</button>
+</form>
+<div class="note">Demo sign-up: your details are stored only in this browser (localStorage). No server account is created and no email is sent. Do not reuse a real password.</div>
+<p class="small muted" style="margin-top:18px;text-align:center">Already have an account? <a href="login.html">Login</a></p>
+</div></main>
+<script src="app.js"></script></body></html>
