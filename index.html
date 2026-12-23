@@ -1,627 +1,92 @@
 <!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>QuoteSeal — Check Any Big Quote Before You Sign</title>
 <meta name="description" content="Paste a renovation, solar, wedding, repair or agency quote. QuoteSeal flags missing items, red flags and a fair-range estimate, then writes your negotiation script.">
-<style>
-:root{--cream:#faf6ee;--cream2:#fffaf1;--ink:#0a0a0a;--muted:#5c5648;--line:#e9e0cf;--blue:#2563eb;--sky:#38bdf8;--violet:#7c6cff;--green:#16a34a;--amber:#d97706;--red:#dc2626;--card:#ffffff;--shadow:0 20px 50px rgba(60,45,10,.10),0 2px 8px rgba(60,45,10,.06)}
-*{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth}
-body{font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:var(--cream);color:var(--ink);line-height:1.6;overflow-x:hidden}
-a{color:var(--blue);text-decoration:none}
-.wrap{max-width:1140px;margin:0 auto;padding:0 20px;position:relative;z-index:1}
-.blob{position:absolute;border-radius:50%;filter:blur(70px);pointer-events:none;z-index:0}
-.blob.b1{width:560px;height:560px;background:radial-gradient(circle,#93c5fd,transparent 65%);top:-180px;right:-140px;opacity:.75}
-.blob.b2{width:460px;height:460px;background:radial-gradient(circle,#c4b5fd,transparent 65%);top:340px;left:-200px;opacity:.6}
-.blob.b3{width:420px;height:420px;background:radial-gradient(circle,#fde68a,transparent 65%);top:1200px;right:-180px;opacity:.55}
-/* Floating pill nav */
-header{position:sticky;top:14px;z-index:60;padding:0 14px}
-.nav{max-width:1100px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;background:rgba(255,255,255,.78);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border:1px solid rgba(233,224,207,.9);border-radius:999px;padding:10px 12px 10px 20px;box-shadow:var(--shadow)}
-.logo{display:flex;align-items:center;gap:9px;font-weight:900;font-size:20px;letter-spacing:-.03em;color:var(--ink)}
-.seal{width:36px;height:36px;border-radius:12px;background:linear-gradient(135deg,var(--blue),var(--sky));display:grid;place-items:center;font-size:17px;box-shadow:0 8px 20px rgba(37,99,235,.35)}
-.navlinks{display:flex;gap:20px;flex-wrap:wrap;font-size:14px}
-.navlinks a{color:#3f3a2e;font-weight:600}.navlinks a:hover{color:var(--ink)}
-/* Pill buttons: black primary, white secondary */
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:1.5px solid var(--ink);cursor:pointer;font-weight:800;border-radius:999px;padding:13px 26px;font-size:15px;transition:.18s;background:var(--ink);color:#fff}
-.btn:hover{transform:translateY(-2px);box-shadow:0 14px 30px rgba(0,0,0,.22)}
-.btn.ghost{background:#fff;color:var(--ink);border-color:var(--line)}
-.btn.ghost:hover{border-color:var(--ink)}
-.btn.blue{background:linear-gradient(135deg,var(--blue),var(--violet));border-color:transparent}
-.btn.small{padding:8px 16px;font-size:13px}
-.btn:disabled{opacity:.5;cursor:not-allowed;transform:none}
-/* Hero */
-.hero{padding:76px 0 30px;text-align:center;position:relative}
-.badge{display:inline-block;background:#fff;border:1px solid var(--line);color:#3f3a2e;padding:7px 16px;border-radius:999px;font-size:13px;font-weight:700;box-shadow:var(--shadow)}
-h1{font-size:clamp(42px,7.2vw,84px);line-height:.98;letter-spacing:-.045em;font-weight:900;color:var(--ink);margin:24px auto 18px;max-width:920px}
-h1 .grad{background:linear-gradient(92deg,var(--blue),var(--violet) 55%,#ec4899);-webkit-background-clip:text;background-clip:text;color:transparent}
-.sub{color:var(--muted);font-size:clamp(16px,2.2vw,20px);max-width:720px;margin:0 auto 30px}
-.herocta{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
-.trust{margin-top:20px;color:var(--muted);font-size:13px;font-weight:600}
-/* Capability pill strip — honest, no fake logos */
-.strip{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:34px auto 6px;max-width:900px}
-.strip span{background:#fff;border:1px solid var(--line);border-radius:999px;padding:8px 16px;font-size:13.5px;font-weight:700;box-shadow:0 4px 14px rgba(60,45,10,.06)}
-/* Hero product UI mockup (pure HTML/CSS) */
-.mock{max-width:860px;margin:44px auto 0;background:#fff;border:1px solid var(--line);border-radius:32px;box-shadow:0 40px 90px rgba(37,60,140,.16),0 4px 16px rgba(60,45,10,.08);text-align:left;overflow:hidden}
-.mockbar{display:flex;align-items:center;gap:7px;padding:14px 20px;border-bottom:1px solid #f0e8d8;background:var(--cream2)}
-.dot{width:11px;height:11px;border-radius:50%}
-.mockbar b{margin-left:8px;font-size:13px}
-.mockbody{display:grid;grid-template-columns:1.15fr .85fr;gap:0}
-.mockcol{padding:24px}
-.mockcol+.mockcol{border-left:1px solid #f0e8d8;background:linear-gradient(180deg,#f5f9ff,#eef4ff)}
-.mrow{display:flex;justify-content:space-between;gap:10px;padding:10px 0;border-bottom:1px dashed #e7ddc8;font-size:14.5px}
-.mrow b{white-space:nowrap}
-.mtotal{display:flex;justify-content:space-between;padding-top:14px;font-size:18px;font-weight:900}
-.gauge{height:12px;border-radius:999px;background:#e5e7eb;overflow:hidden;margin:10px 0 6px}
-.gauge i{display:block;height:100%;width:72%;border-radius:999px;background:linear-gradient(90deg,var(--sky),var(--blue),var(--violet))}
-@media(max-width:720px){.mockbody{grid-template-columns:1fr}.mockcol+.mockcol{border-left:0;border-top:1px solid #f0e8d8}}
-section{padding:60px 0;position:relative}
-h2{font-size:clamp(30px,4.6vw,48px);letter-spacing:-.035em;line-height:1.05;font-weight:900;margin-bottom:12px}
-.lead{color:var(--muted);max-width:720px;margin-bottom:30px;font-size:17px}
-.center{text-align:center}.center .lead{margin-left:auto;margin-right:auto}
-/* Bento grid */
-.bento{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
-.bento .card{border-radius:28px}
-.bento .span2{grid-column:span 2}
-.bento .tall{grid-row:span 2}
-@media(max-width:860px){.bento{grid-template-columns:1fr 1fr}.bento .span2{grid-column:span 2}}
-@media(max-width:540px){.bento{grid-template-columns:1fr}.bento .span2{grid-column:span 1}}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:28px;padding:26px;box-shadow:var(--shadow)}
-.card h3{font-size:18px;margin-bottom:7px;letter-spacing:-.01em}
-.card p{color:var(--muted);font-size:14.5px}
-.card.bluegrad{background:linear-gradient(140deg,var(--blue),var(--violet));color:#fff;border:0}
-.card.bluegrad p{color:#dbeafe}
-.card.skygrad{background:linear-gradient(140deg,#e0f2fe,#ede9fe);border:0}
-.card.creamgrad{background:linear-gradient(140deg,#fef3c7,#fde68a);border:0}
-.icon{font-size:28px;margin-bottom:12px}
-.stepnum{width:36px;height:36px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;font-weight:900;margin-bottom:14px}
-.panel{background:#fff;border:1px solid var(--line);border-radius:32px;padding:28px;box-shadow:var(--shadow)}
-label{font-size:13px;font-weight:800;color:#3f3a2e;display:block;margin-bottom:6px}
-input,select,textarea{width:100%;background:var(--cream2);border:1.5px solid var(--line);border-radius:16px;color:var(--ink);padding:13px 15px;font-size:15px;font-family:inherit;outline:none;transition:.15s}
-input:focus,select:focus,textarea:focus{border-color:var(--blue);background:#fff;box-shadow:0 0 0 4px rgba(37,99,235,.15)}
-textarea{min-height:190px;resize:vertical;line-height:1.55}
-.row{display:grid;grid-template-columns:1fr 1fr;gap:16px}
-.row3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
-@media(max-width:720px){.row,.row3{grid-template-columns:1fr}.hero{padding-top:46px}section{padding:42px 0}.panel{padding:20px}}
-.hint{font-size:12.5px;color:var(--muted);margin-top:6px}
-.err{display:none;background:#fef2f2;border:1.5px solid #fecaca;color:#991b1b;padding:12px 16px;border-radius:16px;font-size:14px;margin:14px 0;font-weight:600}
-.ok{display:none;background:#f0fdf4;border:1.5px solid #bbf7d0;color:#166534;padding:12px 16px;border-radius:16px;font-size:14px;margin:14px 0;font-weight:600}
-.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px;margin:20px 0}
-.stat{background:var(--cream2);border:1px solid var(--line);border-radius:22px;padding:18px}
-.stat b{font-size:clamp(20px,3vw,28px);display:block;letter-spacing:-.02em}
-.stat span{color:var(--muted);font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:.06em}
-table{width:100%;border-collapse:collapse;font-size:14px}
-th,td{padding:10px 8px;border-bottom:1px solid #f0e8d8;text-align:left;vertical-align:top}
-th{color:var(--muted);font-size:12px;text-transform:uppercase;letter-spacing:.06em}
-td.num,th.num{text-align:right;white-space:nowrap}
-.pill{display:inline-block;padding:3px 11px;border-radius:999px;font-size:11.5px;font-weight:800;white-space:nowrap}
-.pill.red{background:#fee2e2;color:#b91c1c}.pill.amber{background:#fef3c7;color:#92400e}.pill.green{background:#dcfce7;color:#166534}.pill.blue{background:#dbeafe;color:#1d4ed8}.pill.violet{background:#ede9fe;color:#6d28d9}
-ul.check{list-style:none}
-ul.check li{padding:9px 0;border-bottom:1px dashed #e7ddc8;font-size:14.5px}
-ul.check li:last-child{border-bottom:0}
-.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0;align-items:center}
-.tab{border:1.5px solid var(--line);background:#fff;color:var(--muted);padding:9px 18px;border-radius:999px;cursor:pointer;font-weight:800;font-size:13.5px;font-family:inherit}
-.tab.active{background:var(--ink);color:#fff;border-color:var(--ink)}
-pre.script{white-space:pre-wrap;background:var(--cream2);border:1.5px solid var(--line);border-radius:22px;padding:20px;font-family:inherit;font-size:14.5px;line-height:1.65}
-.hidden{display:none!important}
-.price{font-size:42px;font-weight:900;letter-spacing:-.035em}
-.price small{font-size:14px;color:var(--muted);font-weight:600}
-.popular{border:2px solid var(--ink);position:relative;transform:scale(1.03);box-shadow:0 34px 70px rgba(37,60,140,.20)}
-@media(max-width:860px){.popular{transform:none}}
-details{background:#fff;border:1px solid var(--line);border-radius:22px;padding:18px 22px;margin-bottom:10px;box-shadow:0 6px 20px rgba(60,45,10,.05)}
-summary{cursor:pointer;font-weight:800;font-size:16px;list-style:none}
-summary::-webkit-details-marker{display:none}
-summary:after{content:"+";float:right;font-size:20px;color:var(--blue)}
-details[open] summary:after{content:"–"}
-details p{color:var(--muted);font-size:14.5px;margin-top:8px}
-.empty{text-align:center;padding:40px 20px;color:var(--muted);border:2px dashed var(--line);border-radius:28px;background:var(--cream2)}
-.empty .big{font-size:40px;margin-bottom:8px}
-.report{border:2px solid #bfdbfe;background:linear-gradient(180deg,#f5f9ff,#fff);border-radius:28px;padding:26px;position:relative;overflow:hidden}
-.report:before{content:"SEALED";position:absolute;right:-36px;top:24px;transform:rotate(35deg);background:linear-gradient(90deg,var(--blue),var(--violet));color:#fff;font-weight:900;font-size:12px;letter-spacing:.18em;padding:6px 46px}
-.finalcta{background:linear-gradient(135deg,var(--blue),var(--violet) 60%,#ec4899);border-radius:40px;padding:64px 30px;text-align:center;color:#fff;box-shadow:0 40px 90px rgba(80,60,220,.35)}
-.finalcta h2{color:#fff}
-.finalcta p{color:#e0e7ff;max-width:600px;margin:0 auto 28px;font-size:17px}
-.finalcta .btn{background:#fff;color:var(--ink);border-color:#fff}
-.finalcta .btn.ghost{background:transparent;color:#fff;border-color:rgba(255,255,255,.6)}
-footer{padding:38px 0 90px;color:var(--muted);font-size:13.5px}
-.flex{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
-.mt{margin-top:18px}.mb{margin-bottom:18px}
-/* Mobile sticky bottom CTA */
-.stickycta{display:none}
-@media(max-width:720px){
-  .stickycta{display:flex;gap:10px;position:fixed;left:12px;right:12px;bottom:12px;z-index:70;background:rgba(255,255,255,.88);backdrop-filter:blur(16px);border:1px solid var(--line);border-radius:999px;padding:8px;box-shadow:0 20px 50px rgba(0,0,0,.22)}
-  .stickycta .btn{flex:1;padding:12px 10px;font-size:14px}
-  .navlinks{display:none}
-}
-/* Reveal animations */
-@keyframes rise{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}
-.hero>*{animation:rise .7s ease both}
-.hero>*:nth-child(2){animation-delay:.07s}.hero>*:nth-child(3){animation-delay:.14s}.hero>*:nth-child(4){animation-delay:.21s}.hero>*:nth-child(5){animation-delay:.28s}.hero>*:nth-child(6){animation-delay:.35s}.hero>*:nth-child(7){animation-delay:.42s}
-.reveal{opacity:0;transform:translateY(28px);transition:opacity .65s ease,transform .65s ease}
-.reveal.in{opacity:1;transform:none}
-@media(prefers-reduced-motion:reduce){
-  *,*:before,*:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
-  .reveal{opacity:1;transform:none}
-}
-@media print{header,.hero,#problem,#how,#pricing,#faq,#authSec,#settingsSec,#finalCta,footer,.stickycta,.noprint,.blob{display:none!important}body{background:#fff}.panel,.report{box-shadow:none}}
-</style>
-</head>
-<body>
-<div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div>
-<header><div class="nav">
-  <a class="logo" href="#top"><span class="seal">🔒</span>QuoteSeal</a>
-  <nav class="navlinks">
-    <a href="#tool">Check a quote</a><a href="#how">How it works</a><a href="#pricing">Pricing</a><a href="#faq">FAQ</a><a href="#dashboard">Dashboard</a>
-  </nav>
-  <div class="flex" id="authNav">
-    <button class="btn ghost small" onclick="showAuth('login')">Log in</button>
-    <button class="btn small" onclick="showAuth('signup')">Sign up free</button>
-  </div>
-</div></header>
+<link rel="stylesheet" href="styles.css"></head>
+<body data-page="landing">
+<div class="blob b1"></div><div class="blob b2"></div>
+<header><nav class="nav">
+<a class="logo" href="index.html"><span class="seal">⬢</span>QuoteSeal</a>
+<div class="navlinks"><a href="#problem">Problem</a><a href="#how">How it works</a><a href="#features">Features</a><a href="pricing.html">Pricing</a><a href="#faq">FAQ</a>
+<a href="login.html">Login</a><a class="btn small blue" href="signup.html">Sign up free</a></div>
+</nav></header>
 
-<main id="top">
-<div class="wrap hero">
-  <span class="badge">🛡️ Second opinion before you sign — estimate, not professional advice</span>
-  <h1>That big quote was written by the seller. <span class="grad">Check it before you sign.</span></h1>
-  <p class="sub">Paste any renovation, solar, wedding, repair, interiors or agency quote. QuoteSeal totals it, flags what is missing, spots red flags, estimates a fair range, and writes the exact negotiation message to send back.</p>
-  <div class="herocta">
-    <a class="btn" href="#tool">Check my quote — free →</a>
-    <button class="btn ghost" onclick="loadDemo()">Try DEMO quote</button>
-  </div>
-  <p class="trust">No card needed · Your quote stays in your browser · Estimates are clearly labelled as estimates</p>
-  <div class="strip" aria-label="What QuoteSeal checks">
-    <span>🕳️ Missing-items checklist</span><span>🚩 Red-flag detection</span><span>🎯 Fair-range estimate</span>
-    <span>✉️ Negotiation scripts</span><span>🔒 Sealed reports</span><span>🏠 Renovation</span><span>☀️ Solar</span><span>💍 Weddings</span><span>🔧 Repairs</span>
-  </div>
+<section class="hero"><div class="wrap">
+<span class="eyebrow">⬢ For renovation · solar · wedding · repair · agency quotes</span>
+<h1>Check any big quote <span class="hl">before you sign.</span></h1>
+<p class="sub">Paste the quote lines. QuoteSeal totals it, flags what is missing and what looks risky, estimates a fair range, and writes the negotiation message for you.</p>
+<div class="row" style="justify-content:center">
+<a class="btn blue" href="signup.html">Check my quote free →</a>
+<a class="btn ghost" href="login.html">Login</a></div>
+<p class="small muted" style="margin-top:14px">Free demo · runs in your browser · fair range is an estimate, not a guarantee</p>
 
-  <!-- Live product UI mockup: pure HTML/CSS, labelled DEMO -->
-  <div class="mock" aria-label="DEMO preview of a QuoteSeal sealed report">
-    <div class="mockbar"><span class="dot" style="background:#f87171"></span><span class="dot" style="background:#fbbf24"></span><span class="dot" style="background:#34d399"></span><b>QuoteSeal — Sealed Report</b><span class="pill amber">DEMO PREVIEW</span></div>
-    <div class="mockbody">
-      <div class="mockcol">
-        <p class="hint" style="margin:0 0 8px;font-weight:800">HOME RENOVATION · SAMPLE VENDOR</p>
-        <div class="mrow"><span>Modular kitchen</span><b>₹1,85,000</b></div>
-        <div class="mrow"><span>Wardrobes</span><b>₹95,000</b></div>
-        <div class="mrow"><span>False ceiling</span><b>₹62,000</b></div>
-        <div class="mrow"><span>Miscellaneous charges <span class="pill red">🚩 VAGUE</span></span><b>₹25,000</b></div>
-        <div class="mtotal"><span>Quoted total</span><span>₹4,63,000</span></div>
-      </div>
-      <div class="mockcol">
-        <p class="hint" style="margin:0;font-weight:800">FAIR-RANGE ESTIMATE <span class="pill amber">ESTIMATE</span></p>
-        <p style="font-size:24px;font-weight:900;letter-spacing:-.02em">₹3,96,000 – ₹4,77,000</p>
-        <div class="gauge"><i></i></div>
-        <p class="hint">Negotiation target: <b style="color:var(--ink)">₹4,18,000</b></p>
-        <ul class="check" style="margin-top:10px">
-          <li>⚠️ GST treatment <span class="pill amber">MISSING</span></li>
-          <li>⚠️ Warranty <span class="pill amber">MISSING</span></li>
-          <li>🚩 60% advance asked <span class="pill red">HIGH</span></li>
-          <li>✅ Timeline stated <span class="pill green">FOUND</span></li>
-        </ul>
-      </div>
-    </div>
-  </div>
-</div>
-
-<section id="problem"><div class="wrap reveal">
-  <h2>The problem: gaps appear<br>after you have paid</h2>
-  <p class="lead">Large one-off quotes are where buyers lose the most — not on the headline price, but on what was never written down.</p>
-  <div class="bento">
-    <div class="card bluegrad span2 tall"><div class="icon">🕳️</div><h3>Missing items, billed later</h3><p>Tax, labour, disposal, fittings, warranty — left out to look cheap, then charged as “extras” mid-project when switching is expensive. QuoteSeal runs a 10-point completeness checklist on every quote: GST treatment, labour split, brand/spec, quantities, warranty, timeline, payment milestones, exclusions, disposal and exit terms — so the gaps surface <b>before</b> you sign, not after.</p>
-      <div class="strip" style="justify-content:flex-start;margin:18px 0 0"><span>GST?</span><span>Warranty?</span><span>Timeline?</span><span>Milestones?</span></div></div>
-    <div class="card skygrad"><div class="icon">🎭</div><h3>Vague lines hide inflation</h3><p>“Miscellaneous charges”, “premium material”, “other work” — no brand, no quantity, no rate. You cannot compare what you cannot see.</p></div>
-    <div class="card"><div class="icon">💸</div><h3>Payment terms skewed upfront</h3><p>Big advances before work starts, no milestones, no exit terms. Once the money moves, your leverage is gone.</p></div>
-    <div class="card creamgrad span2"><div class="icon">🤐</div><h3>You do not know what to ask</h3><p>Even when something feels off, most buyers do not know the exact questions. QuoteSeal writes them for you — polite or firm — naming the actual gaps in your quote.</p></div>
-  </div>
+<div class="mock"><div class="mockbar"><span class="dot" style="background:#f87171"></span><span class="dot" style="background:#fbbf24"></span><span class="dot" style="background:#34d399"></span></div>
+<div class="mockbody"><div>
+<h3>Kitchen renovation quote</h3>
+<div class="lineitem"><span>Labour</span><b>85,000</b></div>
+<div class="lineitem"><span>Cabinets &amp; fittings</span><b>1,20,000</b></div>
+<div class="lineitem"><span>Painting approx</span><b>30,000</b></div>
+<div class="lineitem"><span>Misc extra charges TBD</span><b>15,000</b></div>
+<div class="lineitem"><span><b>Total</b></span><b>2,50,000</b></div>
+</div><div>
+<p><span class="pill red">Red flag</span> <span class="small">Vague “misc / TBD” extras</span></p>
+<p style="margin-top:10px"><span class="pill amber">Missing</span> <span class="small">GST, warranty, timeline</span></p>
+<p style="margin-top:10px"><span class="pill blue">Fair-range estimate</span></p>
+<p><b style="font-size:22px">2,12,500 – 2,37,500</b><br><span class="small muted">Estimate only — use it to negotiate, not as a price promise.</span></p>
+</div></div></div>
 </div></section>
 
-<section id="how"><div class="wrap reveal">
-  <h2>How it works</h2><p class="lead">Four steps, under a minute. No upload needed — plain text is enough.</p>
-  <div class="grid">
-    <div class="card"><div class="stepnum">1</div><h3>Paste the quote</h3><p>One line per item with its amount, exactly as the vendor sent it. Add vendor, category and any terms you were given.</p></div>
-    <div class="card"><div class="stepnum">2</div><h3>Get the analysis</h3><p>Total, biggest lines, missing-items checklist, red flags, and a fair-range <b>estimate</b> with a negotiation target.</p></div>
-    <div class="card"><div class="stepnum">3</div><h3>Copy the script</h3><p>A ready-to-send message in polite or firm tone, naming the exact gaps and questions from your quote.</p></div>
-    <div class="card"><div class="stepnum">4</div><h3>Keep the sealed report</h3><p>A dated report with an ID you can copy or print, saved to your dashboard history in this browser.</p></div>
-  </div>
+<section id="problem"><div class="wrap">
+<p class="eyebrow">The problem</p><h2>Big quotes hide small traps.</h2>
+<p class="muted" style="max-width:680px;margin-bottom:28px">A single lump sum, “misc charges extra”, 100% advance, no warranty, no timeline — by the time you notice, you have already signed and paid.</p>
+<div class="grid3">
+<div class="card"><div class="icon">🧾</div><h3>No breakdown</h3><p class="muted">One big number with nothing itemised means nothing to compare against other vendors.</p></div>
+<div class="card"><div class="icon">🕳️</div><h3>Missing essentials</h3><p class="muted">Tax, warranty, payment milestones and validity are quietly absent — until they cost you.</p></div>
+<div class="card"><div class="icon">🚩</div><h3>Red-flag wording</h3><p class="muted">“Approx”, “extra at actuals”, “cash only” — small words that open the door to big surprises.</p></div>
+</div></div></section>
+
+<section id="how"><div class="wrap center">
+<p class="eyebrow">How it works</p><h2>Three steps. Two minutes.</h2>
+<div class="grid3" style="text-align:left;margin-top:30px">
+<div class="card"><div class="icon">1️⃣</div><h3>Paste the quote</h3><p class="muted">Copy the lines from WhatsApp, PDF or email — one item per line with its amount.</p></div>
+<div class="card"><div class="icon">2️⃣</div><h3>See the analysis</h3><p class="muted">Total, missing items, red flags and a clearly-labelled fair-range estimate.</p></div>
+<div class="card"><div class="icon">3️⃣</div><h3>Send the script</h3><p class="muted">A polite or firm negotiation message, plus a sealed report you can copy or print.</p></div>
+</div></div></section>
+
+<section id="features"><div class="wrap">
+<p class="eyebrow">Features</p><h2>Everything you need before “yes”.</h2>
+<div class="bento" style="margin-top:28px">
+<div class="card wide"><div class="icon">🔍</div><h3>Missing-item detector</h3><p class="muted">Checks for tax/GST, warranty, timeline, payment schedule, scope, validity and cancellation terms — and lists exactly what the vendor left out.</p></div>
+<div class="card"><div class="icon">🚩</div><h3>Red-flag scan</h3><p class="muted">Vague lump sums, open-ended extras, 100% advance, cash-only and more.</p></div>
+<div class="card"><div class="icon">🎯</div><h3>Fair-range estimate</h3><p class="muted">A labelled estimate range to anchor your negotiation — never sold as a guarantee.</p></div>
+<div class="card wide"><div class="icon">✉️</div><h3>Negotiation script + sealed report</h3><p class="muted">Pick polite or firm. Get a ready-to-send message and a tidy report to copy, print or keep with your records. Your quotes stay in your browser (localStorage) — nothing is uploaded in this demo.</p></div>
+</div></div></section>
+
+<section><div class="wrap center">
+<p class="eyebrow">Pricing</p><h2>Start free. Upgrade when it pays for itself.</h2>
+<p class="sub">The demo checker is free. Pro (planned) adds saved quote history across devices, vendor comparison and PDF reports.</p>
+<a class="btn ghost" href="pricing.html">See pricing →</a>
 </div></section>
 
-<section id="tool"><div class="wrap reveal">
-  <h2>🔍 Live quote checker</h2>
-  <p class="lead">Paste line items below. Formats like <code>Painting - 45000</code>, <code>Modular kitchen: ₹1,85,000</code> or <code>Solar panels 240000</code> all work.</p>
-  <div class="panel">
-    <div class="row3">
-      <div><label for="vendor">Vendor / company (optional)</label><input id="vendor" placeholder="e.g. Sharma Interiors"></div>
-      <div><label for="category">Category</label>
-        <select id="category">
-          <option>Home renovation / interiors</option><option>Solar installation</option><option>Wedding / event package</option>
-          <option>Vehicle repair</option><option>Agency / freelancer retainer</option><option>Equipment purchase</option><option>Other large purchase</option>
-        </select></div>
-      <div><label for="advance">Advance asked (%)</label><input id="advance" type="number" min="0" max="100" placeholder="e.g. 50"></div>
-    </div>
-    <div class="mt"><label for="quoteText">Quote lines — one item + amount per line *</label>
-      <textarea id="quoteText" placeholder="False ceiling - 62000&#10;Modular kitchen: 185000&#10;Painting (2BHK) ₹48000&#10;Miscellaneous charges - 25000"></textarea>
-      <p class="hint">Tip: also paste terms lines like “GST extra”, “Warranty 1 year”, “Timeline 45 days” — QuoteSeal reads them for the checklist. Amounts in your selected currency.</p>
-    </div>
-    <div class="err" id="toolErr" role="alert"></div>
-    <div class="ok" id="toolOk" role="status"></div>
-    <div class="flex mt">
-      <button class="btn" onclick="analyse()">Analyse quote →</button>
-      <button class="btn ghost" onclick="loadDemo()">Load DEMO data</button>
-      <button class="btn ghost" onclick="clearTool()">Clear</button>
-    </div>
+<section id="faq"><div class="wrap" style="max-width:760px">
+<p class="eyebrow">FAQ</p><h2>Honest answers.</h2><div style="margin-top:24px">
+<details><summary>Is the fair range guaranteed?</summary><p class="muted">No. It is a rule-based estimate to help you negotiate. Real prices depend on your city, materials and vendor — always get 2–3 competing quotes.</p></details>
+<details><summary>Where does my quote data go?</summary><p class="muted">In this demo, nowhere. Analysis runs in your browser and history is kept in localStorage on your device only.</p></details>
+<details><summary>Do I need an account?</summary><p class="muted">You can continue as a demo guest from the login page. Sign-up is also a local demo — no server account is created yet.</p></details>
+<details><summary>What quotes work best?</summary><p class="muted">Any itemised quote: renovation, solar, wedding, repair, agency retainers. One item per line with an amount works best.</p></details>
+</div></div></section>
 
-    <div id="results" class="hidden">
-      <div class="stats" id="statGrid"></div>
-      <div class="row">
-        <div>
-          <h3 class="mb">📋 Parsed line items</h3>
-          <div style="overflow-x:auto"><table><thead><tr><th>Item</th><th class="num">Amount</th><th class="num">Share</th></tr></thead><tbody id="itemsBody"></tbody></table></div>
-          <p class="hint" id="unparsedHint"></p>
-          <h3 class="mt mb">🎯 Fair-range estimate <span class="pill amber">ESTIMATE</span></h3>
-          <div class="card skygrad" id="fairBox" style="box-shadow:none"></div>
-        </div>
-        <div>
-          <h3 class="mb">🕳️ Missing-items checklist</h3>
-          <ul class="check" id="missingList"></ul>
-          <h3 class="mt mb">🚩 Red flags</h3>
-          <ul class="check" id="flagList"></ul>
-        </div>
-      </div>
+<section><div class="wrap center"><div class="card" style="padding:48px 26px">
+<h2>Your next quote deserves a second look.</h2>
+<p class="sub">Check it before you sign — free, in two minutes.</p>
+<a class="btn blue" href="signup.html">Check my quote free →</a>
+</div></div></section>
 
-      <h3 class="mt">✉️ Negotiation script generator</h3>
-      <div class="tabs">
-        <button class="tab active" id="tabPolite" onclick="setTone('polite')">🤝 Polite</button>
-        <button class="tab" id="tabFirm" onclick="setTone('firm')">🧱 Firm</button>
-        <button class="btn ghost small" onclick="copyText('scriptBox')">Copy script</button>
-      </div>
-      <pre class="script" id="scriptBox"></pre>
-
-      <h3 class="mt mb">🔒 Sealed report</h3>
-      <div class="report" id="reportBox"></div>
-      <div class="flex mt noprint">
-        <button class="btn small" onclick="copyReport()">Copy report</button>
-        <button class="btn ghost small" onclick="window.print()">Print / Save PDF</button>
-        <a class="btn ghost small" href="#dashboard">View dashboard</a>
-      </div>
-    </div>
-    <div class="empty mt" id="toolEmpty"><div class="big">🧾</div><b>No analysis yet.</b><br>Paste a quote above — or load the labelled DEMO — and press Analyse.</div>
-  </div>
-</div></section>
-
-<section id="authSec"><div class="wrap reveal">
-  <h2 id="authTitle">Create your free account</h2>
-  <p class="lead">Save your report history and settings. <b>Honest note:</b> this is a demo account — it is saved only in this browser (localStorage), not on a server. Your password is stored only as a hash, never in plain text — still, do not reuse an important password.</p>
-  <div class="panel" style="max-width:520px">
-    <div class="tabs" style="margin-top:0">
-      <button class="tab active" id="tabSignup" onclick="showAuth('signup')">Sign up</button>
-      <button class="tab" id="tabLogin" onclick="showAuth('login')">Log in</button>
-    </div>
-    <div id="nameRow"><label for="authName">Your name</label><input id="authName" placeholder="e.g. Priya Sharma" autocomplete="name"></div>
-    <div class="mt"><label for="authEmail">Email</label><input id="authEmail" type="email" placeholder="you@example.com" autocomplete="email"></div>
-    <div class="mt"><label for="authPass">Password (min 6 characters)</label><input id="authPass" type="password" placeholder="••••••••" autocomplete="current-password"></div>
-    <div class="err" id="authErr" role="alert"></div><div class="ok" id="authOk" role="status"></div>
-    <button class="btn mt" id="authBtn" onclick="submitAuth()">Create account</button>
-    <p class="hint">Demo account browser me save hota hai — clearing browser data removes it. Password hash ke form me save hota hai, plain text me nahi.</p>
-  </div>
-</div></section>
-
-<section id="dashboard"><div class="wrap reveal">
-  <h2>📊 Your dashboard</h2>
-  <p class="lead" id="dashLead">Stats and saved reports from this browser.</p>
-  <div class="panel">
-    <div class="stats" id="dashStats" style="margin-top:0"></div>
-    <div id="historyBox"></div>
-  </div>
-</div></section>
-
-<section id="settingsSec"><div class="wrap reveal">
-  <h2>⚙️ Settings</h2><p class="lead">Saved in this browser and applied to new analyses.</p>
-  <div class="panel">
-    <div class="row3">
-      <div><label for="setCurrency">Currency symbol</label>
-        <select id="setCurrency"><option value="₹">₹ INR</option><option value="$">$ USD</option><option value="€">€ EUR</option><option value="£">£ GBP</option></select></div>
-      <div><label for="setTax">Default tax / GST (%)</label><input id="setTax" type="number" min="0" max="40" value="18"></div>
-      <div><label for="setTone">Default script tone</label>
-        <select id="setTone"><option value="polite">Polite</option><option value="firm">Firm</option></select></div>
-    </div>
-    <div class="ok" id="setOk" role="status"></div>
-    <div class="flex mt">
-      <button class="btn small" onclick="saveSettings()">Save settings</button>
-      <button class="btn ghost small" onclick="clearMyData()">Delete my saved reports</button>
-    </div>
-  </div>
-</div></section>
-
-<section id="pricing"><div class="wrap reveal">
-  <div class="center"><h2>Simple pricing</h2><p class="lead">One checked quote can save more than a year of subscription. Start free — upgrade only if you check quotes often. (Demo pricing; no payment is taken in this MVP.)</p></div>
-  <div class="grid" style="align-items:stretch">
-    <div class="card"><h3>Free</h3><div class="price">₹0</div><p class="mb">For a one-off check</p>
-      <ul class="check"><li>✅ Unlimited paste-and-check</li><li>✅ Missing items + red flags</li><li>✅ Fair-range estimate</li><li>✅ Polite negotiation script</li></ul>
-      <a class="btn ghost mt" href="#tool">Start free</a></div>
-    <div class="card popular"><span class="pill blue">⭐ MOST POPULAR</span><h3 class="mt">Pro</h3><div class="price">₹499<small>/month</small></div><p class="mb">For frequent buyers &amp; pros</p>
-      <ul class="check"><li>✅ Everything in Free</li><li>✅ Firm + polite scripts</li><li>✅ Sealed reports with history</li><li>✅ Category checklists</li><li>✅ Priority support</li></ul>
-      <button class="btn mt" onclick="showAuth('signup')">Create free account</button></div>
-    <div class="card"><h3>Team</h3><div class="price">₹1,499<small>/month</small></div><p class="mb">For offices &amp; procurement</p>
-      <ul class="check"><li>✅ Everything in Pro</li><li>✅ Shared report history</li><li>✅ Vendor comparison</li><li>✅ Approval notes</li></ul>
-      <button class="btn ghost mt" onclick="showAuth('signup')">Start with Free</button></div>
-  </div>
-</div></section>
-
-<section id="faq"><div class="wrap reveal">
-  <h2>Frequently asked questions</h2><div class="mt">
-  <details><summary>Is the fair range a guaranteed correct price?</summary><p>No. It is a clearly labelled <b>estimate</b> derived from your quoted total and the risk signals found (vague lines, concentration, missing terms). Use it as a negotiation anchor and a prompt for questions — not as professional valuation advice.</p></details>
-  <details><summary>What quote formats work?</summary><p>Plain text, one item and amount per line: “Painting - 45000”, “Kitchen: ₹1,85,000”, “Panels 240000”. Lines without amounts are still scanned for terms like GST, warranty and timeline.</p></details>
-  <details><summary>Where does my data go?</summary><p>Nowhere. This MVP runs entirely in your browser; accounts, settings and reports are stored in localStorage on this device only. Demo passwords are stored only as a hash, never in plain text.</p></details>
-  <details><summary>Which purchases is QuoteSeal for?</summary><p>Large one-off decisions: renovation and interiors, solar, weddings/events, vehicle repairs, agency retainers and equipment — anywhere one missed line costs real money.</p></details>
-  <details><summary>Can I use the negotiation script as-is?</summary><p>Yes — copy it into WhatsApp or email. It names the exact missing items and red flags from your quote, in a polite or firm tone.</p></details>
-  </div>
-</div></section>
-
-<section id="finalCta"><div class="wrap reveal">
-  <div class="finalcta">
-    <h2>Before you sign that quote,<br>seal-check it. 🔒</h2>
-    <p>Sixty seconds now can save you from months of “extra charges”. Paste the quote, see the gaps, send the script.</p>
-    <div class="herocta">
-      <a class="btn" href="#tool">Check my quote — free →</a>
-      <button class="btn ghost" onclick="loadDemo()">Try the DEMO</button>
-    </div>
-  </div>
-</div></section>
-</main>
-
-<footer><div class="wrap flex" style="justify-content:space-between">
-  <span>🔒 <b style="color:var(--ink)">QuoteSeal</b> — check before you sign.</span>
-  <span>Estimates are estimates, not professional advice · Demo data is labelled DEMO · Data stays in your browser</span>
+<footer><div class="wrap row" style="justify-content:space-between">
+<span><b style="color:var(--ink)">⬢ QuoteSeal</b> · Demo product — estimates are not guarantees.</span>
+<span class="row"><a href="pricing.html">Pricing</a><a href="login.html">Login</a><a href="signup.html">Sign up</a></span>
 </div></footer>
 
-<div class="stickycta">
-  <a class="btn" href="#tool">Check my quote →</a>
-  <button class="btn ghost" onclick="loadDemo()">DEMO</button>
-</div>
-
-<script>
-"use strict";
-var LS={users:"quoteseal_users",session:"quoteseal_session",reports:"quoteseal_reports",settings:"quoteseal_settings"};
-var authMode="signup", tone="polite", last=null;
-function $(id){return document.getElementById(id);}
-function load(k,f){try{var v=localStorage.getItem(k);return v?JSON.parse(v):f;}catch(e){return f;}}
-function save(k,v){try{localStorage.setItem(k,JSON.stringify(v));return true;}catch(e){return false;}}
-function settings(){return load(LS.settings,{currency:"₹",tax:18,tone:"polite"});}
-function money(n){var c=settings().currency;return c+Math.round(n).toLocaleString("en-IN");}
-function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
-function showErr(id,msg){var e=$(id);e.textContent=msg;e.style.display=msg?"block":"none";}
-function showOk(id,msg){var e=$(id);e.textContent=msg;e.style.display=msg?"block":"none";}
-/* Simple salted hash (cyrb53-style) — demo only, never store plaintext passwords */
-function hashPass(pass,email){
-  var str="quoteseal::"+String(email||"").toLowerCase()+"::"+pass;
-  var h1=0xdeadbeef,h2=0x41c6ce57;
-  for(var i=0;i<str.length;i++){var ch=str.charCodeAt(i);
-    h1=Math.imul(h1^ch,2654435761);h2=Math.imul(h2^ch,1597334677);}
-  h1=Math.imul(h1^(h1>>>16),2246822507)^Math.imul(h2^(h2>>>13),3266489909);
-  h2=Math.imul(h2^(h2>>>16),2246822507)^Math.imul(h1^(h1>>>13),3266489909);
-  return "h53$"+(h2>>>0).toString(16).padStart(8,"0")+(h1>>>0).toString(16).padStart(8,"0");
-}
-
-/* ---------- Auth (demo, localStorage only, hashed passwords) ---------- */
-function showAuth(mode){
-  authMode=mode;
-  $("tabSignup").classList.toggle("active",mode==="signup");
-  $("tabLogin").classList.toggle("active",mode==="login");
-  $("nameRow").classList.toggle("hidden",mode==="login");
-  $("authBtn").textContent=mode==="signup"?"Create account":"Log in";
-  $("authTitle").textContent=mode==="signup"?"Create your free account":"Welcome back";
-  showErr("authErr","");showOk("authOk","");
-  document.getElementById("authSec").scrollIntoView({behavior:"smooth"});
-}
-function submitAuth(){
-  var email=$("authEmail").value.trim().toLowerCase(),pass=$("authPass").value,name=$("authName").value.trim();
-  var users=load(LS.users,{});
-  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email))return showErr("authErr","Please enter a valid email address.");
-  if(pass.length<6)return showErr("authErr","Password must be at least 6 characters.");
-  if(authMode==="signup"){
-    if(!name)return showErr("authErr","Please enter your name.");
-    if(users[email])return showErr("authErr","An account with this email already exists in this browser. Try logging in.");
-    users[email]={name:name,passHash:hashPass(pass,email),created:new Date().toISOString()};
-    if(!save(LS.users,users))return showErr("authErr","Could not save — browser storage is unavailable or full.");
-    save(LS.session,{email:email});
-    showErr("authErr","");showOk("authOk","✅ Account created and saved in this browser (demo). Welcome, "+name+"!");
-  }else{
-    var u=users[email];
-    if(!u)return showErr("authErr","No demo account found for this email in this browser. Sign up first.");
-    var okPass=u.passHash?u.passHash===hashPass(pass,email):u.pass===pass;
-    if(!okPass)return showErr("authErr","Incorrect password for this demo account.");
-    if(!u.passHash){u.passHash=hashPass(pass,email);delete u.pass;users[email]=u;save(LS.users,users);}
-    save(LS.session,{email:email});
-    showErr("authErr","");showOk("authOk","✅ Logged in. Welcome back, "+u.name+"!");
-  }
-  $("authPass").value="";
-  renderAuth();renderDashboard();
-}
-function logout(){localStorage.removeItem(LS.session);renderAuth();renderDashboard();showOk("authOk","Logged out. Your saved reports remain in this browser.");}
-function currentUser(){var s=load(LS.session,null);if(!s)return null;var u=load(LS.users,{})[s.email];return u?{email:s.email,name:u.name}:null;}
-function renderAuth(){
-  var u=currentUser();
-  $("authNav").innerHTML=u
-    ? '<span style="font-size:13.5px;color:var(--muted);font-weight:700">👤 '+esc(u.name)+'</span><button class="btn ghost small" onclick="logout()">Log out</button>'
-    : '<button class="btn ghost small" onclick="showAuth(\'login\')">Log in</button><button class="btn small" onclick="showAuth(\'signup\')">Sign up free</button>';
-}
-
-/* ---------- Quote parsing & analysis ---------- */
-var CHECKLIST=[
- {key:"tax",label:"Tax / GST treatment stated (included or extra, and rate)",re:/gst|tax|vat/i},
- {key:"labour",label:"Labour / installation charges separated from material",re:/labou?r|installation|fitting charge/i},
- {key:"brand",label:"Material brand / model / specification named",re:/brand|model|spec|grade|make\b|ply|laminate|panel watt|wp\b/i},
- {key:"qty",label:"Quantities / measurements given (sq ft, units, size)",re:/sq\.?\s?ft|sqft|quantity|qty|units?|kg|litre|meter|metre|mm\b/i},
- {key:"warranty",label:"Warranty / guarantee period in writing",re:/warrant|guarantee/i},
- {key:"timeline",label:"Start date, timeline and completion date",re:/timeline|days|weeks|completion|delivery date|start date/i},
- {key:"payment",label:"Payment schedule linked to milestones",re:/milestone|payment schedule|advance|balance on|stages?/i},
- {key:"exclusions",label:"Exclusions — what is NOT included",re:/exclud|not included|extra at actuals/i},
- {key:"disposal",label:"Removal / disposal / cleaning included",re:/disposal|debris|removal|cleaning|dismantl/i},
- {key:"exit",label:"Cancellation / exit and refund terms",re:/cancel|refund|exit|termination/i}
-];
-function parseQuote(text){
-  var items=[],unparsed=[];
-  text.split(/\n/).forEach(function(raw){
-    var line=raw.trim();if(!line)return;
-    var m=line.match(/^(.*?)[\s:\-–—=,]*[₹$€£]?\s*([\d][\d,]*\.?\d*)\s*(?:\/-)?\s*$/);
-    if(m&&m[1].trim().length>=2){
-      var amt=parseFloat(m[2].replace(/,/g,""));
-      if(isFinite(amt))items.push({name:m[1].replace(/[\s:\-–—=,]+$/,"").trim(),amount:amt});
-      else unparsed.push(line);
-    }else unparsed.push(line);
-  });
-  return{items:items,unparsed:unparsed};
-}
-function analyse(){
-  showErr("toolErr","");showOk("toolOk","");
-  var text=$("quoteText").value.trim();
-  if(!text)return showErr("toolErr","Paste your quote first — one item and amount per line. Or load the DEMO to see how it works.");
-  var parsed=parseQuote(text),items=parsed.items;
-  if(items.length===0)return showErr("toolErr","No amounts found. Write each line like “Painting - 45000” so QuoteSeal can total it.");
-  if(items.length===1)showOk("toolOk","Only one priced line found — analysis works, but a fuller breakdown gives sharper flags.");
-  var total=items.reduce(function(s,i){return s+i.amount;},0);
-  var sorted=items.slice().sort(function(a,b){return b.amount-a.amount;});
-  var biggest=sorted[0],advance=parseFloat($("advance").value);
-  var missing=CHECKLIST.filter(function(c){return !c.re.test(text);});
-  var present=CHECKLIST.filter(function(c){return c.re.test(text);});
-  var flags=[];
-  items.forEach(function(i){
-    if(/misc|other|etc|charges?\b|work\b$/i.test(i.name)&&i.name.split(/\s+/).length<=3)
-      flags.push({level:"high",text:"Vague line “"+i.name+"” ("+money(i.amount)+") — ask for its full break-up before paying."});
-    if(i.amount===0)flags.push({level:"med",text:"“"+i.name+"” is priced at 0 — confirm it is truly free and not billed later."});
-    if(i.amount>=10000&&i.amount%10000===0&&items.length>3)
-      flags.push({level:"low",text:"“"+i.name+"” is a perfectly round "+money(i.amount)+" — round numbers often mean estimated, not measured. Ask for the rate × quantity."});
-  });
-  if(total>0&&biggest.amount/total>0.6&&items.length>1)
-    flags.push({level:"high",text:"One line (“"+biggest.name+"”) is "+Math.round(biggest.amount/total*100)+"% of the total — get its itemised break-up; that is where inflation hides."});
-  var seen={},dupes=[];
-  items.forEach(function(i){var k=i.name.toLowerCase();if(seen[k])dupes.push(i.name);seen[k]=1;});
-  dupes.forEach(function(d){flags.push({level:"med",text:"Possible duplicate line: “"+d+"” appears more than once."});});
-  if(isFinite(advance)&&advance>=50)flags.push({level:"high",text:"Advance of "+advance+"% asked upfront — negotiate milestone-linked payments so money follows completed work."});
-  else if(isFinite(advance)&&advance>=30)flags.push({level:"med",text:"Advance of "+advance+"% — acceptable only against a written milestone schedule."});
-  if(!/gst|tax|vat/i.test(text))flags.push({level:"high",text:"Tax/GST is not mentioned — at "+settings().tax+"% that could add about "+money(total*settings().tax/100)+" on top. Confirm if the total is tax-inclusive."});
-  if(!/warrant|guarantee/i.test(text))flags.push({level:"med",text:"No warranty mentioned anywhere in the quote."});
-  if(!/timeline|days|weeks|completion/i.test(text))flags.push({level:"med",text:"No timeline or completion date — delays then have no consequence for the vendor."});
-  if(/approx|estimate only|subject to change|at actuals/i.test(text))flags.push({level:"med",text:"Quote uses open-ended wording (approx / subject to change / at actuals) — ask for a fixed ceiling."});
-  if(flags.length===0)flags.push({level:"low",text:"No major red flags detected in the text provided. Still confirm the checklist items in writing."});
-  var risk=flags.filter(function(f){return f.level==="high";}).length*2+flags.filter(function(f){return f.level==="med";}).length;
-  var lowPct=Math.min(0.22,0.06+risk*0.02),highPct=0.03;
-  var fairLow=total*(1-lowPct),fairHigh=total*(1+highPct),target=total*(1-lowPct*0.65);
-  var id="QS-"+new Date().toISOString().slice(0,10).replace(/-/g,"")+"-"+Math.random().toString(36).slice(2,7).toUpperCase();
-  last={id:id,date:new Date().toISOString(),vendor:$("vendor").value.trim(),category:$("category").value,
-        items:items,total:total,missing:missing,present:present,flags:flags,
-        fairLow:fairLow,fairHigh:fairHigh,target:target,advance:isFinite(advance)?advance:null,
-        demo:/DEMO/i.test(text)};
-  renderResults(parsed.unparsed);
-  var reports=load(LS.reports,[]);
-  reports.unshift({id:id,date:last.date,vendor:last.vendor,category:last.category,total:total,
-    flags:flags.length,missing:missing.length,target:Math.round(target),demo:last.demo,
-    owner:(currentUser()||{}).email||"guest"});
-  save(LS.reports,reports.slice(0,50));
-  renderDashboard();
-  showOk("toolOk","✅ Analysis complete — report "+id+" saved to your dashboard in this browser.");
-  $("results").scrollIntoView({behavior:"smooth"});
-}
-function renderResults(unparsed){
-  var r=last;$("results").classList.remove("hidden");$("toolEmpty").classList.add("hidden");
-  var avg=r.total/r.items.length;
-  $("statGrid").innerHTML=
-    stat(money(r.total),"Quoted total")+stat(r.items.length,"Priced lines")+
-    stat(money(avg),"Average line")+stat(r.missing.length+" / "+CHECKLIST.length,"Checklist gaps")+
-    stat(r.flags.length,"Red flags")+stat(money(r.target),"Negotiation target*");
-  $("itemsBody").innerHTML=r.items.slice().sort(function(a,b){return b.amount-a.amount;}).map(function(i){
-    return "<tr><td>"+esc(i.name)+"</td><td class='num'>"+money(i.amount)+"</td><td class='num'>"+(r.total?Math.round(i.amount/r.total*100):0)+"%</td></tr>";
-  }).join("")+"<tr><td><b>Total</b></td><td class='num'><b>"+money(r.total)+"</b></td><td class='num'><b>100%</b></td></tr>";
-  $("unparsedHint").textContent=unparsed.length?unparsed.length+" line(s) had no amount and were scanned only for terms: "+unparsed.slice(0,3).join(" · "):"";
-  $("fairBox").innerHTML="<p style='color:var(--muted);font-size:14px'>Based on the quoted total and "+r.flags.length+" risk signal(s), a reasonable negotiation band is:</p>"+
-    "<p style='font-size:26px;font-weight:900;margin:8px 0;letter-spacing:-.02em'>"+money(r.fairLow)+" – "+money(r.fairHigh)+"</p>"+
-    "<p style='color:var(--muted);font-size:14px'>Suggested target: <b style='color:var(--ink)'>"+money(r.target)+"</b> with checklist gaps closed in writing.<br>*This is an <b>estimate</b> for negotiation, not a valuation or professional advice. Market rates vary by city, brand and scope.</p>";
-  $("missingList").innerHTML=CHECKLIST.map(function(c){
-    var ok=r.present.indexOf(c)>-1;
-    return "<li>"+(ok?"✅":"⚠️")+" "+esc(c.label)+" "+(ok?"<span class='pill green'>FOUND</span>":"<span class='pill amber'>MISSING — ASK</span>")+"</li>";
-  }).join("");
-  $("flagList").innerHTML=r.flags.map(function(f){
-    var cls=f.level==="high"?"red":f.level==="med"?"amber":"blue";
-    return "<li><span class='pill "+cls+"'>"+f.level.toUpperCase()+"</span> "+esc(f.text)+"</li>";
-  }).join("");
-  setTone(settings().tone||"polite");
-  $("reportBox").innerHTML=
-    "<p class='hint'>QUOTESEAL REPORT · "+esc(r.id)+" · "+new Date(r.date).toLocaleString("en-IN")+(r.demo?" · <span class='pill amber'>DEMO DATA</span>":"")+"</p>"+
-    "<h3 style='margin:8px 0;font-size:20px'>"+esc(r.category)+(r.vendor?" — "+esc(r.vendor):"")+"</h3>"+
-    "<p>Quoted total <b>"+money(r.total)+"</b> across "+r.items.length+" lines · Fair-range <b>estimate</b> "+money(r.fairLow)+"–"+money(r.fairHigh)+
-    " · Target "+money(r.target)+" · "+r.missing.length+" checklist gap(s) · "+r.flags.length+" red flag(s).</p>"+
-    "<p style='color:var(--muted);font-size:14px;margin-top:8px'>Top asks: "+(r.missing.slice(0,3).map(function(m){return esc(m.label.split("—")[0].trim());}).join("; ")||"none — checklist complete")+
-    ". Verdict: do not sign until missing items and payment milestones are confirmed in writing.</p>";
-}
-function stat(v,l){return "<div class='stat'><b>"+esc(v)+"</b><span>"+esc(l)+"</span></div>";}
-function setTone(t){
-  tone=t;$("tabPolite").classList.toggle("active",t==="polite");$("tabFirm").classList.toggle("active",t==="firm");
-  if(!last)return;
-  var r=last,vendor=r.vendor||"Sir/Madam";
-  var asks=r.missing.slice(0,5).map(function(m,i){return (i+1)+". "+m.label;}).join("\n");
-  var flagLines=r.flags.filter(function(f){return f.level!=="low";}).slice(0,3).map(function(f){return "• "+f.text;}).join("\n");
-  $("scriptBox").textContent=t==="polite"
-    ? "Namaste "+vendor+",\n\nThank you for the quote of "+money(r.total)+" for "+r.category.toLowerCase()+". Before I confirm, could you please clarify a few points in writing?\n\n"+(asks||"1. Please confirm the total is final and tax-inclusive.")+"\n"+(flagLines?"\nAlso, I noticed:\n"+flagLines+"\n":"")+"\nIf we can close these points and align near "+money(r.target)+" (my budget estimate) with milestone-linked payments, I am ready to proceed quickly.\n\nThank you!"
-    : vendor+",\n\nI have reviewed your quote of "+money(r.total)+". I cannot sign it in its current form. The following must be confirmed in writing first:\n\n"+(asks||"1. Confirm the total is final and tax-inclusive.")+"\n"+(flagLines?"\nConcerns that need a break-up:\n"+flagLines+"\n":"")+"\nMy ceiling is "+money(r.target)+" with payments linked to completed milestones — not a large upfront advance. Please send a revised, itemised quote with brands, quantities, tax treatment, timeline and warranty stated. Once that is in, I will decide within 48 hours.";
-}
-function copyText(id){
-  var t=$(id).textContent;
-  if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(t).then(function(){showOk("toolOk","✅ Copied to clipboard.");},function(){fallbackCopy(t);});
-  else fallbackCopy(t);
-}
-function fallbackCopy(t){var ta=document.createElement("textarea");ta.value=t;document.body.appendChild(ta);ta.select();try{document.execCommand("copy");showOk("toolOk","✅ Copied to clipboard.");}catch(e){showErr("toolErr","Copy failed — select the text and copy manually.");}ta.remove();}
-function copyReport(){if(last)copyText("reportBox");}
-function loadDemo(){
-  $("vendor").value="DEMO Interiors (sample)";
-  $("category").value="Home renovation / interiors";
-  $("advance").value="60";
-  $("quoteText").value="DEMO quote — sample data, not a real vendor\nModular kitchen - 185000\nFalse ceiling: 62000\nPainting 2BHK ₹48000\nWardrobes - 95000\nElectrical work - 30000\nMiscellaneous charges - 25000\nOther work - 18000\nTotal approx, subject to change";
-  document.getElementById("tool").scrollIntoView({behavior:"smooth"});
-  showOk("toolOk","DEMO data loaded (labelled sample). Press Analyse quote.");
-}
-function clearTool(){
-  $("quoteText").value="";$("vendor").value="";$("advance").value="";
-  $("results").classList.add("hidden");$("toolEmpty").classList.remove("hidden");
-  showErr("toolErr","");showOk("toolOk","");last=null;
-}
-
-/* ---------- Dashboard & settings ---------- */
-function renderDashboard(){
-  var reports=load(LS.reports,[]),u=currentUser();
-  $("dashLead").textContent=u?("Welcome, "+u.name+". Stats and saved reports from this browser."):("You are browsing as a guest — sign up (demo, browser-only) to label reports with your account. Stats below are from this browser.");
-  var totalAnalysed=reports.reduce(function(s,r){return s+(r.total||0);},0);
-  var totalFlags=reports.reduce(function(s,r){return s+(r.flags||0);},0);
-  var avg=reports.length?totalAnalysed/reports.length:0;
-  $("dashStats").innerHTML=stat(reports.length,"Reports saved")+stat(money(totalAnalysed),"Total quoted analysed")+
-    stat(money(avg),"Average quote")+stat(totalFlags,"Red flags found");
-  $("historyBox").innerHTML=reports.length===0
-    ? "<div class='empty'><div class='big'>📭</div><b>No reports yet.</b><br>Run your first quote check above and it will appear here.</div>"
-    : "<div style='overflow-x:auto'><table><thead><tr><th>Report</th><th>Date</th><th>Vendor / category</th><th class='num'>Total</th><th class='num'>Target*</th><th class='num'>Flags</th></tr></thead><tbody>"+
-      reports.map(function(r){return "<tr><td>"+esc(r.id)+(r.demo?" <span class='pill amber'>DEMO</span>":"")+"</td><td>"+new Date(r.date).toLocaleDateString("en-IN")+"</td><td>"+esc(r.vendor||"—")+"<br><span style='color:var(--muted);font-size:12px'>"+esc(r.category||"")+"</span></td><td class='num'>"+money(r.total)+"</td><td class='num'>"+money(r.target)+"</td><td class='num'><span class='pill "+(r.flags>=5?"red":r.flags>=2?"amber":"green")+"'>"+r.flags+"</span></td></tr>";}).join("")+
-      "</tbody></table></div><p class='hint'>*Target is an estimate for negotiation, not a valuation.</p>";
-}
-function saveSettings(){
-  var s={currency:$("setCurrency").value,tax:Math.min(40,Math.max(0,parseFloat($("setTax").value)||0)),tone:$("setTone").value};
-  if(save(LS.settings,s)){showOk("setOk","✅ Settings saved in this browser.");renderDashboard();if(last)renderResults([]);}
-  else showOk("setOk","Could not save — browser storage unavailable.");
-}
-function clearMyData(){
-  if(!confirm("Delete all saved QuoteSeal reports from this browser? This cannot be undone."))return;
-  localStorage.removeItem(LS.reports);renderDashboard();showOk("setOk","Saved reports deleted from this browser.");
-}
-function init(){
-  var s=settings();
-  $("setCurrency").value=s.currency;$("setTax").value=s.tax;$("setTone").value=s.tone;
-  renderAuth();renderDashboard();
-  if("IntersectionObserver" in window){
-    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target);}});},{threshold:0.08});
-    document.querySelectorAll(".reveal").forEach(function(el){io.observe(el);});
-  }else{
-    document.querySelectorAll(".reveal").forEach(function(el){el.classList.add("in");});
-  }
-}
-init();
-</script>
-</body>
-</html>
+<div class="sticky-cta"><a class="btn blue" href="signup.html">Check my quote free →</a></div>
+<script src="app.js"></script>
+</body></html>
