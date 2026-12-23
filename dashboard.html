@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dashboard — QuoteSeal</title><link rel="stylesheet" href="styles.css"></head>
+<body data-page="dashboard">
+<div class="shell">
+<aside class="sidebar">
+<a class="logo" href="index.html" style="padding:0 6px 14px"><span class="seal">⬢</span>QuoteSeal</a>
+<a href="dashboard.html" class="active">📊 Dashboard</a>
+<a href="dashboard.html#tool">🔍 Check a quote</a>
+<a href="pricing.html">💳 Pricing</a>
+<a href="settings.html">⚙️ Settings</a>
+<a href="index.html">🏠 Landing page</a>
+<button type="button" data-logout style="margin-top:auto">↩ Logout</button>
+</aside>
+<main class="main">
+<div class="topbar"><div><h2 style="margin:0">Hi, <span data-user-name>there</span> 👋</h2>
+<p class="muted small"><span data-user-email></span> · demo session, data stays in this browser</p></div>
+<button class="btn small ghost no-print" type="button" data-logout>Logout</button></div>
+
+<div class="stats">
+<div class="stat"><span class="muted small">Quotes checked</span><b id="statReports">0</b></div>
+<div class="stat"><span class="muted small">Total value checked</span><b id="statChecked">0</b></div>
+<div class="stat"><span class="muted small">Red flags found</span><b id="statFlags">0</b></div>
+<div class="stat"><span class="muted small">Missing items found</span><b id="statMissing">0</b></div>
+</div>
+
+<div class="card" id="tool">
+<h3>🔍 Check a quote</h3>
+<p class="muted small">Paste one item per line with its amount, e.g. “Painting — 45000”. Analysis runs locally; the fair range is an estimate, not a guarantee.</p>
+<label for="quoteInput">Quote lines</label>
+<textarea id="quoteInput" placeholder="Kitchen labour — 85000&#10;Cabinets and fittings — 120000&#10;Painting approx — 30000"></textarea>
+<p class="err" id="toolErr"></p>
+<div class="row no-print">
+<button class="btn blue" id="analyseBtn" type="button">Analyse quote →</button>
+<button class="btn ghost" id="sampleBtn" type="button">Load sample quote</button>
+<label for="tone" style="margin:0">Script tone</label>
+<select id="tone" style="width:auto"><option value="polite">Polite</option><option value="firm">Firm</option></select>
+</div>
+
+<div id="results" style="display:none;margin-top:26px">
+<div class="stats" style="grid-template-columns:repeat(3,1fr)">
+<div class="stat"><span class="muted small">Quoted total</span><b id="resTotal">0</b></div>
+<div class="stat"><span class="muted small">Line items found</span><b id="resItems">0</b></div>
+<div class="stat"><span class="muted small">Fair-range estimate*</span><b id="resRange" style="font-size:21px">—</b></div>
+</div>
+<p class="small muted">*Estimate only (85–95% of quoted total as a negotiation anchor). Not a market price or guarantee — compare 2–3 vendor quotes.</p>
+<div class="grid2" style="margin-top:18px">
+<div><h3>Missing / unclear</h3><ul class="flags" id="resMissing"></ul></div>
+<div><h3>Red flags</h3><ul class="flags" id="resFlags"></ul></div>
+</div>
+<h3 style="margin-top:22px">✉️ Negotiation script</h3>
+<div class="result" id="resScript"></div>
+<h3 style="margin-top:22px">⬢ Sealed report</h3>
+<div class="result" id="resReport"></div>
+<div class="row no-print" style="margin-top:16px">
+<button class="btn" id="copyBtn" type="button">Copy sealed report</button>
+<button class="btn ghost" id="printBtn" type="button">Print report</button>
+</div>
+</div>
+</div>
+
+<div class="card" style="margin-top:20px">
+<h3>Recent activity</h3>
+<ul class="flags" id="activity"></ul>
+</div>
+</main></div>
+<script src="app.js"></script></body></html>
