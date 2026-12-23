@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Login — QuoteSeal</title><link rel="stylesheet" href="styles.css"></head>
+<body data-page="login">
+<div class="blob b1"></div><div class="blob b2"></div>
+<header><nav class="nav"><a class="logo" href="index.html"><span class="seal">⬢</span>QuoteSeal</a>
+<div class="navlinks"><a href="pricing.html">Pricing</a><a href="login.html">Login</a><a class="btn small blue" href="signup.html">Sign up free</a></div></nav></header>
+<main class="authwrap"><div class="authcard">
+<h2 style="font-size:30px">Welcome back</h2>
+<p class="muted">Login to check quotes and see your reports.</p>
+<form id="loginForm">
+<label for="email">Email</label><input id="email" type="email" placeholder="you@example.com" autocomplete="email" required>
+<label for="password">Password</label><input id="password" type="password" placeholder="6+ characters" autocomplete="current-password" required>
+<p class="err" id="err"></p>
+<button class="btn blue" type="submit">Login &amp; open dashboard →</button>
+</form>
+<button class="btn ghost" id="guestBtn" type="button">Continue as demo guest</button>
+<div class="note">Honest demo note: there is no server yet. Login only sets a local session in this browser (localStorage) — any valid email + 6-character password works, and nothing is sent anywhere. Do not enter a real password you use elsewhere.</div>
+<p class="small muted" style="margin-top:18px;text-align:center">New to QuoteSeal? <a href="signup.html">Sign up free</a></p>
+</div></main>
+<script src="app.js"></script></body></html>
