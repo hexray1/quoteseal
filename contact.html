@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Contact — QuoteSeal</title><meta name="description" content="Contact QuoteSeal with feedback, feature ideas or quote-checking questions using the contact form."><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 100%27%3E%3Crect width=%27100%27 height=%27100%27 rx=%2724%27 fill=%27%232563eb%27/%3E%3Ctext x=%2750%27 y=%2768%27 font-size=%2756%27 text-anchor=%27middle%27 fill=%27white%27 font-family=%27Arial%27 font-weight=%27bold%27%3EQ%3C/text%3E%3C/svg%3E"><link rel="stylesheet" href="styles.css"></head>
+<body data-page="contact">
+<div class="blob b1"></div><div class="blob b2"></div>
+<header><nav class="nav"><a class="logo" href="index.html"><span class="seal">⬢</span>QuoteSeal</a><button class="menu-btn" type="button" aria-label="Open menu" aria-expanded="false">☰</button><div class="navlinks"><a href="index.html#features">Features</a><a href="pricing.html">Pricing</a><a href="faq.html">FAQ</a><a href="about.html">About</a><a href="contact.html" class=active>Contact</a><a href="login.html">Login</a><a class="btn small blue" href="signup.html">Sign up free</a></div></nav></header>
+
+<section class="hero" style="padding-bottom:24px"><div class="wrap">
+<span class="eyebrow">Contact</span>
+<h1 style="font-size:clamp(34px,5vw,54px)">Talk to <span class="hl">QuoteSeal.</span></h1>
+<p class="sub">Feedback, a quote type we should support, or a red flag we missed — send it through the form.</p>
+</div></section>
+<section style="padding-top:10px"><div class="wrap" style="max-width:620px"><div class="card" style="padding:34px">
+<form id="contactForm">
+<label for="cName">Name</label><input id="cName" type="text" placeholder="Your name" autocomplete="name" required>
+<label for="cEmail">Email</label><input id="cEmail" type="email" placeholder="you@example.com" autocomplete="email" required>
+<label for="cTopic">Topic</label>
+<select id="cTopic"><option>Feedback</option><option>Feature idea</option><option>Bug report</option><option>Partnership</option><option>Other</option></select>
+<label for="cMsg">Message</label><textarea id="cMsg" style="min-height:140px" placeholder="Tell us what happened, or what you would like QuoteSeal to check next…" required></textarea>
+<p class="small" id="contactMsg" style="margin-top:12px;font-weight:700"></p>
+<button class="btn blue" type="submit" style="width:100%;margin-top:14px">Send message →</button>
+</form>
+<div class="note">Honest demo note: this form does not email anyone yet. Your message is saved only in this browser (localStorage) so the flow can be tested end to end. We do not list a support email until a real, monitored inbox exists — no fake addresses.</div>
+</div>
+<p class="small muted center" style="margin-top:18px">Quick answers first? See the <a href="faq.html">FAQ</a>.</p>
+</div></section>
+<footer><div class="wrap"><div class="footgrid">
+<div><a class="logo" href="index.html"><span class="seal">⬢</span>QuoteSeal</a>
+<p style="margin-top:12px;max-width:300px">Check any big quote before you sign — missing items, red flags, a fair-range estimate and a negotiation script.</p>
+<p class="small" style="margin-top:10px">Demo product: estimates are not guarantees, and no payment is collected yet.</p></div>
+<div><h4>Product</h4><a href="index.html#features">Features</a><a href="index.html#how">How it works</a><a href="pricing.html">Pricing</a><a href="signup.html">Sign up free</a><a href="login.html">Login</a></div>
+<div><h4>Company</h4><a href="about.html">About</a><a href="contact.html">Contact</a><a href="faq.html">FAQ</a></div>
+<div><h4>Legal</h4><a href="terms.html">Terms of Use</a><a href="privacy.html">Privacy Policy</a><a href="refund.html">Refund Policy</a></div>
+</div><div class="footbottom"><span>© 2026 QuoteSeal. All rights reserved.</span><span>Made for smarter signing decisions.</span></div>
+</div></footer>
+<script src="app.js"></script></body></html>
