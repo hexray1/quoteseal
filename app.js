@@ -224,3 +224,37 @@ document.addEventListener("DOMContentLoaded", function () {
     });
   }
 });
+
+/* Mobile menu + contact form (demo) */
+document.addEventListener("DOMContentLoaded", function () {
+  var btn = document.querySelector(".menu-btn");
+  var links = document.querySelector(".navlinks");
+  if (btn && links) {
+    btn.addEventListener("click", function () {
+      var open = links.classList.toggle("open");
+      btn.setAttribute("aria-expanded", open ? "true" : "false");
+    });
+  }
+  var form = document.getElementById("contactForm");
+  if (form) {
+    form.addEventListener("submit", function (e) {
+      e.preventDefault();
+      var name = document.getElementById("cName").value.trim();
+      var email = document.getElementById("cEmail").value.trim();
+      var msg = document.getElementById("cMsg").value.trim();
+      var out = document.getElementById("contactMsg");
+      if (!name || !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email) || msg.length < 10) {
+        out.style.color = "var(--red)";
+        out.textContent = "Please add your name, a valid email, and a message of at least 10 characters.";
+        return;
+      }
+      var saved = [];
+      try { saved = JSON.parse(localStorage.getItem("quoteseal_contact_v1") || "[]"); } catch (err) { saved = []; }
+      saved.unshift({ name: name, email: email, message: msg, at: new Date().toISOString() });
+      localStorage.setItem("quoteseal_contact_v1", JSON.stringify(saved.slice(0, 20)));
+      out.style.color = "var(--green)";
+      out.textContent = "Saved in this browser ✓ — demo form, nothing was emailed or sent to a server.";
+      form.reset();
+    });
+  }
+});
