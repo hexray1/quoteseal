@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Settings — QuoteSeal</title><link rel="stylesheet" href="styles.css"></head>
+<body data-page="settings">
+<div class="shell">
+<aside class="sidebar">
+<a class="logo" href="index.html" style="padding:0 6px 14px"><span class="seal">⬢</span>QuoteSeal</a>
+<a href="dashboard.html">📊 Dashboard</a>
+<a href="dashboard.html#tool">🔍 Check a quote</a>
+<a href="pricing.html">💳 Pricing</a>
+<a href="settings.html" class="active">⚙️ Settings</a>
+<a href="index.html">🏠 Landing page</a>
+<button type="button" data-logout style="margin-top:auto">↩ Logout</button>
+</aside>
+<main class="main">
+<div class="topbar"><div><h2 style="margin:0">Settings</h2>
+<p class="muted small">Signed in as <span data-user-name></span> · <span data-user-email></span></p></div>
+<button class="btn small ghost" type="button" data-logout>Logout</button></div>
+
+<div class="card" style="margin-bottom:20px">
+<h3>Profile</h3>
+<label for="profileName">Name</label><input id="profileName" type="text">
+<label for="profileEmail">Email</label><input id="profileEmail" type="email" disabled>
+<p class="small muted" style="margin-top:8px">Demo account: profile is stored only in this browser. Email cannot be changed in the demo.</p>
+<div class="row" style="margin-top:16px"><button class="btn blue" id="saveProfile" type="button">Save profile</button></div>
+<p class="small" id="saveMsg" style="margin-top:12px;color:var(--green);font-weight:700"></p>
+</div>
+
+<div class="card" style="margin-bottom:20px">
+<h3>Your data</h3>
+<p class="muted small">Quote reports and activity live in this browser's localStorage. Clearing them does not log you out.</p>
+<div class="row" style="margin-top:16px"><button class="btn ghost" id="resetData" type="button">Reset reports &amp; activity</button></div>
+</div>
+
+<div class="card">
+<h3>Session</h3>
+<p class="muted small">Logout clears the local demo session and returns you to the landing page.</p>
+<div class="row" style="margin-top:16px"><button class="btn" type="button" data-logout>Logout → landing page</button></div>
+</div>
+</main></div>
+<script src="app.js"></script></body></html>
